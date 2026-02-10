@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cognitive Debt Assessment | Supphoria Labs</title>
+<meta name="description" content="Calculate your Cognitive Debt: Is mitochondrial decay masking your professional edge? Take this 90-second evidence-informed cognitive assessment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   SUPPHORIA LABS — COGNITIVE DEBT DIAGNOSTIC
+   v2.1 — Skim-Deep Framework + Continuity Protocol
+   ============================================ */
+:root {
+  --sp-navy-deep: #0B1929;
+  --sp-navy: #122236;
+  --sp-navy-mid: #1E3A5F;
+  --sp-blue-primary: #2C5282;
+  --sp-blue-accent: #3D7EAA;
+  --sp-blue-light: #4A90C2;
+  --sp-blue-glow: rgba(74, 144, 194, 0.3);
+  --sp-teal: #0D9488;
+  --sp-teal-light: #14B8A6;
+  --sp-teal-dark: #0F766E;
+  --sp-teal-glow: rgba(13, 148, 136, 0.25);
+  --sp-teal-subtle: rgba(13, 148, 136, 0.08);
+  --sp-green: #22C55E;
+  --sp-green-dark: #16A34A;
+  --sp-amber: #F59E0B;
+  --sp-red: #EF4444;
+  --sp-white: #FFFFFF;
+  --sp-off-white: #F8FAFC;
+  --sp-gray-lightest: #F1F5F9;
+  --sp-gray-light: #E2E8F0;
+  --sp-gray: #64748B;
+  --sp-gray-dark: #334155;
+  --sp-text: #1E293B;
+  --sp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --sp-font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sp-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --sp-transition-fast: all 0.15s ease;
+  --sp-shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -1px rgba(0,0,0,0.2);
+  --sp-shadow-lg: 0 20px 40px -8px rgba(0,0,0,0.4);
+  --sp-shadow-teal: 0 4px 20px rgba(13, 148, 136, 0.35);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sp-font-body); background: var(--sp-navy-deep); color: #fff; line-height: 1.6; min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* ===== SCREEN MANAGEMENT ===== */
+.screen { display: none; min-height: 100vh; opacity: 0; transition: opacity 0.5s ease; }
+.screen.active { display: flex; flex-direction: column; }
+.screen.visible { opacity: 1; }
+.screen--dark { background: var(--sp-navy-deep); position: relative; }
+.screen--dark::before { content: ''; position: fixed; inset: 0; background: linear-gradient(rgba(18,34,54,0.97) 1px, transparent 1px), linear-gradient(90deg, rgba(18,34,54,0.97) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; opacity: 0.4; }
+.screen--light { background: var(--sp-off-white); color: var(--sp-text); }
+
+/* ===== DIAGNOSTIC HEADER ===== */
+.diag-header { position: relative; z-index: 10; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.diag-header__brand { display: flex; align-items: center; gap: 12px; }
+.diag-header__logo { width: 32px; height: 32px; background: linear-gradient(135deg, var(--sp-teal) 0%, var(--sp-blue-accent) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--sp-font-mono); font-weight: 700; font-size: 14px; color: #fff; }
+.diag-header__title { font-family: var(--sp-font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.5); }
+.diag-header__version { font-family: var(--sp-font-mono); font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 1px; }
+
+/* ===== LANDING ===== */
+.landing { justify-content: center; align-items: center; padding: 40px 24px; text-align: center; flex: 1; display: flex; }
+.landing__content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+.landing__badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(13,148,136,0.1); border: 1px solid rgba(13,148,136,0.25); border-radius: 100px; font-family: var(--sp-font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--sp-teal-light); margin-bottom: 32px; }
+.landing__badge-dot { width: 6px; height: 6px; background: var(--sp-teal-light); border-radius: 50%; animation: pulse-dot 2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.landing__headline { font-family: var(--sp-font-body); font-size: clamp(28px,5vw,44px); font-weight: 700; line-height: 1.15; color: #fff; margin-bottom: 20px; }
+.landing__headline em { font-style: normal; color: var(--sp-teal-light); }
+.landing__sub { font-size: clamp(16px,2.5vw,19px); color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 40px; max-width: 560px; margin-left: auto; margin-right: auto; }
+.landing__cta { display: inline-flex; align-items: center; gap: 10px; padding: 18px 40px; background: linear-gradient(135deg, var(--sp-teal), var(--sp-teal-dark)); color: #fff; font-family: var(--sp-font-mono); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; border: none; border-radius: 12px; cursor: pointer; transition: var(--sp-transition); box-shadow: var(--sp-shadow-teal); }
+.landing__cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(13,148,136,0.45); }
+.landing__cta:active { transform: translateY(0); }
+.landing__cta-arrow { transition: transform 0.2s ease; }
+.landing__cta:hover .landing__cta-arrow { transform: translateX(3px); }
+.landing__note { margin-top: 24px; font-size: 13px; color: rgba(255,255,255,0.3); font-style: italic; }
+.landing__for { margin-top: 48px; font-size: 14px; color: rgba(255,255,255,0.35); line-height: 1.7; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+/* ===== QUIZ ===== */
+.quiz { align-items: center; padding: 0 24px 40px; flex: 1; display: flex; flex-direction: column; }
+.quiz__inner { position: relative; z-index: 1; width: 100%; max-width: 640px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
+.progress { padding: 24px 0 32px; }
+.progress__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.progress__counter { font-family: var(--sp-font-mono); font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+.progress__pct { font-family: var(--sp-font-mono); font-size: 13px; font-weight: 600; color: var(--sp-teal-light); letter-spacing: 0.5px; }
+.progress__bar { height: 3px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+.progress__fill { height: 100%; background: linear-gradient(90deg, var(--sp-blue-accent), var(--sp-teal-light)); border-radius: 4px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); position: relative; }
+.progress__fill.complete { box-shadow: 0 0 12px rgba(20,184,166,0.5); }
+.question { flex: 1; display: none; flex-direction: column; animation: fadeUp 0.4s ease forwards; }
+.question.active { display: flex; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.question__category { font-family: var(--sp-font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--sp-teal-light); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.question__category-line { flex: 1; height: 1px; background: rgba(13,148,136,0.2); }
+.question__text { font-family: var(--sp-font-body); font-size: clamp(20px,3vw,24px); font-weight: 600; color: #fff; line-height: 1.45; margin-bottom: 36px; }
+.options { display: flex; flex-direction: column; gap: 12px; }
+.option { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer; transition: var(--sp-transition); text-align: left; font-family: inherit; color: inherit; width: 100%; -webkit-appearance: none; }
+.option:hover { background: rgba(13,148,136,0.06); border-color: rgba(13,148,136,0.3); box-shadow: 0 0 20px rgba(13,148,136,0.08); }
+.option.selected { background: rgba(13,148,136,0.1); border-color: var(--sp-teal); box-shadow: 0 0 20px rgba(13,148,136,0.15), inset 0 0 0 1px rgba(13,148,136,0.2); }
+.option__marker { width: 24px; height: 24px; min-width: 24px; border: 2px solid rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--sp-transition); margin-top: 1px; }
+.option.selected .option__marker { border-color: var(--sp-teal); background: var(--sp-teal); }
+.option__marker-check { opacity: 0; transform: scale(0); transition: var(--sp-transition); }
+.option.selected .option__marker-check { opacity: 1; transform: scale(1); }
+.option__content { flex: 1; }
+.option__label { font-family: var(--sp-font-mono); font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.35); margin-bottom: 10px; letter-spacing: 0.5px; padding-top: 2px; }
+.option.selected .option__label { color: var(--sp-teal-light); }
+.option__text { font-family: var(--sp-font-body); font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.55; }
+.option.selected .option__text { color: #fff; }
+.quiz__nav { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; margin-top: auto; }
+.quiz__btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; font-family: var(--sp-font-mono); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-radius: 10px; cursor: pointer; transition: var(--sp-transition); border: none; }
+.quiz__btn--back { background: transparent; color: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.1); }
+.quiz__btn--back:hover { color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.2); }
+.quiz__btn--next { background: linear-gradient(135deg, var(--sp-teal), var(--sp-teal-dark)); color: #fff; box-shadow: var(--sp-shadow-teal); opacity: 0.4; pointer-events: none; }
+.quiz__btn--next.enabled { opacity: 1; pointer-events: auto; }
+.quiz__btn--next.enabled:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(13,148,136,0.4); }
+.quiz__disclaimer { position: relative; z-index: 1; padding: 16px 24px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.2); line-height: 1.6; max-width: 640px; margin: 0 auto; }
+
+/* ===== ANALYSIS (CENTERED) ===== */
+.analysis { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 24px; min-height: 400px; }
+.analysis__inner { position: relative; z-index: 1; max-width: 480px; width: 100%; text-align: center; }
+.analysis__icon { width: 64px; height: 64px; margin: 0 auto 32px; position: relative; }
+.analysis__icon-ring { width: 100%; height: 100%; border: 2px solid rgba(13,148,136,0.2); border-top-color: var(--sp-teal-light); border-radius: 50%; animation: spin 1.2s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.analysis__icon-ring.done { animation: none; border-color: var(--sp-teal-light); }
+.analysis__title { font-family: var(--sp-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.4); margin-bottom: 40px; }
+.analysis__items { text-align: left; display: flex; flex-direction: column; gap: 16px; min-height: 240px; }
+.analysis__item { display: flex; align-items: center; gap: 16px; padding: 14px 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; transition: var(--sp-transition); min-height: 52px; }
+.analysis__item.processing { border-color: rgba(13,148,136,0.2); }
+.analysis__item.complete { border-color: rgba(13,148,136,0.3); background: rgba(13,148,136,0.05); }
+.analysis__item-status { font-family: var(--sp-font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.5px; min-width: 90px; color: rgba(255,255,255,0.25); transition: color 0.3s ease; }
+.analysis__item.processing .analysis__item-status { color: var(--sp-teal-light); }
+.analysis__item.complete .analysis__item-status { color: var(--sp-green); }
+.analysis__item-label { font-family: var(--sp-font-mono); font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 0.3px; transition: color 0.3s ease; }
+.analysis__item.complete .analysis__item-label { color: rgba(255,255,255,0.75); }
+
+/* ===== RESULTS — BASE ===== */
+.results { display: none; flex-direction: column; min-height: auto; opacity: 0; transition: opacity 0.8s ease; }
+.results.active { display: flex; }
+.results.visible { opacity: 1; }
+.results__hero { background: linear-gradient(180deg, var(--sp-navy-deep) 0%, var(--sp-navy) 30%, var(--sp-off-white) 100%); padding: 80px 24px 100px; text-align: center; }
+.results__hero-inner { max-width: 680px; margin: 0 auto; }
+.results__profile-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; background: rgba(13,148,136,0.15); border: 1px solid rgba(13,148,136,0.3); border-radius: 100px; font-family: var(--sp-font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--sp-teal-light); margin-bottom: 24px; }
+.results__score-label { font-family: var(--sp-font-mono); font-size: 12px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+.results__profile-name { font-family: var(--sp-font-body); font-size: clamp(28px,5vw,40px); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 16px; }
+.results__profile-sub { font-size: 17px; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 540px; margin: 0 auto; }
+.results__content { background: var(--sp-off-white); padding: 0 24px 80px; }
+.results__section { max-width: 720px; margin: 0 auto; padding: 48px 0; }
+.results__section + .results__section { border-top: 1px solid var(--sp-gray-light); }
+.results__section-label { font-family: var(--sp-font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--sp-teal); margin-bottom: 16px; display: block; }
+.results__section-title { font-family: var(--sp-font-body); font-size: clamp(22px,3.5vw,28px); font-weight: 700; color: var(--sp-navy-mid); line-height: 1.3; margin-bottom: 24px; }
+.results__text { font-size: 16px; color: var(--sp-gray-dark); line-height: 1.8; margin-bottom: 20px; }
+.results__text:last-child { margin-bottom: 0; }
+.results__text strong { color: var(--sp-navy-mid); font-weight: 600; }
+.results__quote { padding: 24px 28px; background: var(--sp-white); border-left: 4px solid var(--sp-teal); border-radius: 0 12px 12px 0; margin: 28px 0; box-shadow: 0 2px 12px rgba(30,58,95,0.06); }
+.results__quote p { font-size: 16px; font-style: italic; color: var(--sp-navy-mid); line-height: 1.7; font-weight: 500; margin-bottom: 12px; }
+.results__quote cite { font-family: var(--sp-font-mono); font-size: 12px; font-style: normal; color: var(--sp-gray); letter-spacing: 0.3px; }
+.results__checks { margin: 28px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:768px){ .results__checks { grid-template-columns: 1fr; } }
+.results__check { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--sp-gray-dark); line-height: 1.6; }
+.results__check-icon { width: 22px; height: 22px; min-width: 22px; background: rgba(13,148,136,0.1); border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.results__check-icon svg { width: 14px; height: 14px; fill: none; stroke: var(--sp-teal); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.results__cta-section { max-width: 720px; margin: 0 auto; padding: 48px 0; text-align: center; }
+.results__cta-card { padding: 48px 40px; background: var(--sp-white); border-radius: 20px; border: 2px solid var(--sp-gray-light); box-shadow: 0 4px 24px rgba(30,58,95,0.08); }
+.results__cta-card:hover { border-color: rgba(13,148,136,0.2); }
+/* E2) CTA thumbnail */
+.results__cta-thumb { display: block; width: 120px; height: auto; margin: 0 auto 20px; border-radius: 8px; }
+.results__cta-title { font-family: var(--sp-font-body); font-size: clamp(22px,3vw,28px); font-weight: 700; color: var(--sp-navy-mid); margin-bottom: 16px; line-height: 1.3; }
+.results__cta-desc { font-size: 16px; color: var(--sp-gray-dark); line-height: 1.7; margin-bottom: 20px; max-width: 540px; margin-left: auto; margin-right: auto; }
+.results__cta-includes { text-align: left; max-width: 560px; margin: 28px auto; display: flex; flex-direction: column; gap: 10px; }
+.results__cta-include { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--sp-gray-dark); line-height: 1.5; }
+.results__cta-include svg { width: 18px; height: 18px; min-width: 18px; fill: none; stroke: var(--sp-teal); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.results__cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 18px 40px; background: linear-gradient(135deg, var(--sp-teal), var(--sp-teal-dark)); color: #fff; font-family: var(--sp-font-mono); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; border: none; border-radius: 12px; cursor: pointer; transition: var(--sp-transition); box-shadow: var(--sp-shadow-teal); text-decoration: none; margin-top: 8px; }
+.results__cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(13,148,136,0.45); }
+
+/* D1) Medication caution */
+.results__med-caution { font-size: 12px; color: var(--sp-gray); line-height: 1.5; margin-top: 16px; font-style: italic; text-align: left; max-width: 560px; margin-left: auto; margin-right: auto; padding: 10px 14px; background: rgba(245,158,11,0.06); border-radius: 8px; border: 1px solid rgba(245,158,11,0.15); }
+.results__footer-wrap { background: var(--sp-off-white); border-top: 1px solid var(--sp-gray-light); }
+.results__footer { padding: 32px 24px; text-align: center; font-size: 11px; color: var(--sp-gray); line-height: 1.8; max-width: 720px; margin: 0 auto; }
+
+/* ===== NEW v2.1: SCORECARD ===== */
+.results__scorecard { margin-top: 40px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 28px 32px; text-align: left; max-width: 520px; margin-left: auto; margin-right: auto; }
+.scorecard__title { font-family: var(--sp-font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+.scorecard__row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.scorecard__row:last-child { margin-bottom: 0; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+.scorecard__label { font-family: var(--sp-font-mono); font-size: 12px; color: rgba(255,255,255,0.5); min-width: 160px; letter-spacing: 0.3px; }
+.scorecard__bar { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; min-width: 60px; }
+.scorecard__fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--sp-blue-accent), var(--sp-teal-light)); }
+.scorecard__chip { font-family: var(--sp-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+.scorecard__chip--low { background: rgba(245,158,11,0.15); color: var(--sp-amber); }
+.scorecard__chip--moderate { background: rgba(245,158,11,0.2); color: var(--sp-amber); }
+.scorecard__chip--high { background: rgba(239,68,68,0.15); color: var(--sp-red); }
+.scorecard__chip--critical { background: rgba(239,68,68,0.2); color: var(--sp-red); }
+@media(max-width:520px){ .scorecard__row { flex-wrap: wrap; gap: 8px; } .scorecard__label { min-width: 100%; font-size: 11px; } }
+
+/* ===== NEW v2.1: EXECUTIVE SUMMARY ===== */
+.results__summary { max-width: 720px; margin: -60px auto 0; padding: 0; position: relative; z-index: 2; }
+.results__summary-box { background: var(--sp-white); border: 2px solid var(--sp-gray-light); border-left: 4px solid var(--sp-teal); border-radius: 0 16px 16px 0; padding: 32px; box-shadow: 0 8px 32px rgba(30,58,95,0.1); }
+.results__summary-title { font-family: var(--sp-font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--sp-teal); margin-bottom: 16px; }
+.results__summary-text { font-size: 16px; color: var(--sp-gray-dark); line-height: 1.8; margin-bottom: 12px; }
+.results__summary-text:last-of-type { margin-bottom: 0; }
+.results__summary-permission { font-size: 13px; color: var(--sp-gray); font-style: italic; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--sp-gray-light); }
+.results__soft-cta { font-size: 16px; color: var(--sp-gray-dark); line-height: 1.7; max-width: 720px; margin: 24px auto 0; }
+.results__soft-cta strong { color: var(--sp-navy-mid); font-weight: 600; }
+
+/* ===== NEW v2.1: DEPTH NAV ===== */
+.results__depth-nav { max-width: 720px; margin: 20px auto 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px; }
+.results__depth-nav span { color: var(--sp-gray-dark); font-weight: 500; }
+.results__depth-nav a { color: var(--sp-teal); text-decoration: none; font-family: var(--sp-font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.3px; padding: 10px 18px; border: 1px solid rgba(13,148,136,0.2); border-radius: 8px; transition: var(--sp-transition); display: inline-flex; align-items: center; min-height: 44px; }
+.results__depth-nav a:hover { background: rgba(13,148,136,0.06); border-color: var(--sp-teal); }
+
+/* ===== NEW v2.1: ACCORDION ===== */
+.results__accordion { max-width: 720px; margin: 0 auto; border-top: 1px solid var(--sp-gray-light); padding-top: 0; }
+.accordion__btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; background: none; border: none; cursor: pointer; text-align: left; font-family: var(--sp-font-mono); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--sp-navy-mid); transition: color 0.2s; min-height: 44px; }
+.accordion__btn:hover { color: var(--sp-teal); }
+.accordion__btn-icon { font-style: normal; font-size: 18px; color: var(--sp-teal); transition: transform 0.3s ease; min-width: 20px; text-align: center; }
+
+.accordion__panel { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.accordion__panel.open { max-height: 8000px; }
+.accordion__panel-inner { padding: 0 0 48px; }
+
+/* ===== NEW v2.1: CALLOUT ===== */
+.results__callout { padding: 16px 20px; background: var(--sp-gray-lightest); border-left: 3px solid var(--sp-teal); border-radius: 0 10px 10px 0; margin: 24px 0; font-size: 15px; color: var(--sp-navy-mid); line-height: 1.6; }
+.results__callout strong { color: var(--sp-teal-dark); }
+
+/* ===== NEW v2.1: COMPARISON TABLE ===== */
+.results__compare-table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 14px; border-radius: 12px; overflow: hidden; border: 1px solid var(--sp-gray-light); }
+.results__compare-table thead th { background: var(--sp-navy-mid); color: #fff; font-family: var(--sp-font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 14px 16px; text-align: left; }
+.results__compare-table thead th:first-child { background: var(--sp-gray-lightest); color: var(--sp-gray); font-size: 10px; }
+.results__compare-table thead th:last-child { background: linear-gradient(135deg, var(--sp-teal-dark), var(--sp-teal)); }
+.results__compare-table tbody td { padding: 12px 16px; border-bottom: 1px solid var(--sp-gray-light); color: var(--sp-gray-dark); vertical-align: top; line-height: 1.5; }
+.results__compare-table tbody tr:last-child td { border-bottom: none; }
+.results__compare-table tbody td:first-child { font-family: var(--sp-font-mono); font-size: 12px; font-weight: 500; color: var(--sp-gray); letter-spacing: 0.3px; background: var(--sp-gray-lightest); }
+.results__compare-table tbody td:nth-child(2) { background: rgba(239,68,68,0.03); }
+.results__compare-table tbody td:nth-child(3) { background: rgba(13,148,136,0.03); }
+@media(max-width:520px){ .results__compare-table { font-size: 12px; } .results__compare-table thead th, .results__compare-table tbody td { padding: 10px 10px; } }
+
+/* ===== NEW v2.1: PROTOCOL CARD ===== */
+.protocol__header { font-family: var(--sp-font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--sp-teal); margin-bottom: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--sp-gray-light); }
+.protocol__phases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+@media(max-width:520px){ .protocol__phases { grid-template-columns: 1fr; } }
+.protocol__phase { padding: 16px; background: var(--sp-gray-lightest); border-radius: 10px; border: 1px solid var(--sp-gray-light); text-align: left; }
+.protocol__phase-label { font-family: var(--sp-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--sp-teal); margin-bottom: 6px; }
+.protocol__phase-title { font-size: 15px; font-weight: 600; color: var(--sp-navy-mid); margin-bottom: 4px; }
+.protocol__phase-desc { font-size: 13px; color: var(--sp-gray); line-height: 1.5; }
+
+/* ===== NEW v2.1: CONTINUITY BOX (Moderate CTA) ===== */
+.continuity__box { background: var(--sp-gray-lightest); border: 1px solid var(--sp-gray-light); border-left: 3px solid var(--sp-teal); border-radius: 0 12px 12px 0; padding: 24px; margin: 20px 0; text-align: left; }
+.continuity__label { font-family: var(--sp-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--sp-teal); margin-bottom: 10px; }
+.continuity__text { font-size: 14px; color: var(--sp-gray-dark); line-height: 1.7; margin-bottom: 8px; }
+.continuity__text:last-child { margin-bottom: 0; }
+.protocol__dosing { font-size: 13px; color: var(--sp-gray); line-height: 1.6; text-align: left; margin: 20px 0; padding: 12px 16px; background: rgba(13,148,136,0.04); border-radius: 8px; }
+.protocol__dosing strong { color: var(--sp-navy-mid); }
+.protocol__micro { font-size: 12px; color: var(--sp-gray); font-style: italic; text-align: left; margin-top: 8px; }
+
+
+/* ===== G) BLUE TONGUE FAQ ===== */
+.results__micro-faq { max-width: 720px; margin: 0 auto; padding: 24px 0; }
+.micro-faq__card { background: var(--sp-white); border: 1px solid var(--sp-gray-light); border-radius: 12px; padding: 20px 24px; }
+.micro-faq__title { font-family: var(--sp-font-mono); font-size: 12px; font-weight: 600; color: var(--sp-navy-mid); margin-bottom: 8px; }
+.micro-faq__text { font-size: 14px; color: var(--sp-gray-dark); line-height: 1.6; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .landing { padding: 24px 20px; }
+  .landing__headline { font-size: 26px; }
+  .landing__cta { padding: 16px 32px; width: 100%; justify-content: center; }
+  .quiz { padding: 0 16px 24px; }
+  .question__text { font-size: 19px; }
+  .option { padding: 14px 16px; gap: 12px; }
+  .option__text { font-size: 14px; }
+  .quiz__nav { flex-direction: column-reverse; gap: 12px; }
+  .quiz__btn { width: 100%; justify-content: center; }
+  .results__hero { padding: 60px 20px 40px; }
+  .results__content { padding: 0 20px 60px; }
+  .results__section { padding: 36px 0; }
+  .results__cta-card { padding: 32px 20px; }
+  .results__cta-btn { width: 100%; justify-content: center; font-size: 12px; letter-spacing: 1px; padding: 16px 20px; }
+  .results__scorecard { padding: 20px; }
+  .results__summary-box { padding: 24px 20px; }
+  .results__summary { margin-top: -40px; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+</style>
+</head>
+<body>
+
+<!-- ========== SCREEN 1: LANDING ========== -->
+<div id="screen-landing" class="screen screen--dark active visible">
+  <div class="diag-header">
+    <div class="diag-header__brand"><div class="diag-header__logo">S</div><span class="diag-header__title">Supphoria Labs</span></div>
+    <span class="diag-header__version">Diagnostic v2.0</span>
+  </div>
+  <div class="landing">
+    <div class="landing__content">
+      <div class="landing__badge"><span class="landing__badge-dot"></span>Cognitive Assessment</div>
+      <h1 class="landing__headline">Calculate Your <em>Cognitive Debt</em>: Is Mitochondrial Decay Masking Your Professional Edge?</h1>
+      <p class="landing__sub">Take this 90-second evidence-informed cognitive assessment to identify "electron leaks" in your cellular energy—and receive your personalized System Restore Protocol.</p>
+      <button class="landing__cta" onclick="startQuiz()">Start Your Assessment <svg class="landing__cta-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <p class="landing__note">90 seconds · 7 questions · No email required</p>
+      <p class="landing__for">For high-performing professionals who used to be sharp, focused, and tireless—but now feel like they're running on fumes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SCREEN 2: QUIZ ========== -->
+<div id="screen-quiz" class="screen screen--dark">
+  <div class="diag-header">
+    <div class="diag-header__brand"><div class="diag-header__logo">S</div><span class="diag-header__title">Supphoria Labs</span></div>
+    <span class="diag-header__version">Diagnostic v2.0</span>
+  </div>
+  <div class="quiz">
+    <div class="quiz__inner">
+      <div class="progress">
+        <div class="progress__top">
+          <span class="progress__counter" id="progress-counter">[ 01 / 07 ]</span>
+          <span class="progress__pct" id="progress-pct">0%</span>
+        </div>
+        <div class="progress__bar"><div class="progress__fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+
+      <!-- QUESTION 1 -->
+      <div class="question active" data-question="1">
+        <span class="question__category">Cognitive Debt Indicator<span class="question__category-line"></span></span>
+        <h2 class="question__text">In the last 30 days, how often have you read a page of a report, email, or book—only to realize you didn't absorb any of the information?</h2>
+        <div class="options">
+          <button class="option" data-value="1" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">A</span><span class="option__text">Rarely—my focus is generally solid</span></span></button>
+          <button class="option" data-value="2" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">B</span><span class="option__text">Occasionally—maybe once or twice a week</span></span></button>
+          <button class="option" data-value="3" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">C</span><span class="option__text">Daily—I call it the "Hazy Meeting" effect</span></span></button>
+          <button class="option" data-value="4" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">D</span><span class="option__text">Constantly—my focus feels completely gone</span></span></button>
+        </div>
+      </div>
+
+      <!-- QUESTION 2 -->
+      <div class="question" data-question="2">
+        <span class="question__category">Mitochondrial Rhythm Indicator<span class="question__category-line"></span></span>
+        <h2 class="question__text">At what time of day does your mental sharpness typically drop below 50%?</h2>
+        <div class="options">
+          <button class="option" data-value="1" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">A</span><span class="option__text">Late evening—I maintain energy through most of the workday</span></span></button>
+          <button class="option" data-value="2" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">B</span><span class="option__text">Around 2:00–3:00 PM—the classic "afternoon slump"</span></span></button>
+          <button class="option" data-value="3" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">C</span><span class="option__text">By 11:00 AM—I'm already dragging before lunch</span></span></button>
+          <button class="option" data-value="4" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">D</span><span class="option__text">I haven't felt truly sharp in months—there's no "drop" because I never fully charge</span></span></button>
+        </div>
+      </div>
+
+      <!-- QUESTION 3 -->
+      <div class="question" data-question="3">
+        <span class="question__category">Masking vs. Fixing Indicator<span class="question__category-line"></span></span>
+        <h2 class="question__text">How much caffeine or external stimulation do you require to stay "professionally present" during late-afternoon meetings or deep work?</h2>
+        <div class="options">
+          <button class="option" data-value="1" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">A</span><span class="option__text">0–1 cups of coffee—I rarely need it</span></span></button>
+          <button class="option" data-value="2" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">B</span><span class="option__text">2–3 cups—it's part of my routine</span></span></button>
+          <button class="option" data-value="3" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">C</span><span class="option__text">4+ cups—and I'm still struggling</span></span></button>
+          <button class="option" data-value="4" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">D</span><span class="option__text">Caffeine no longer works—I'm just "tired-wired" all the time</span></span></button>
+        </div>
+      </div>
+
+      <!-- QUESTION 4 -->
+      <div class="question" data-question="4">
+        <span class="question__category">Mitochondrial Leak Indicator<span class="question__category-line"></span></span>
+        <h2 class="question__text">When faced with a complex problem that requires deep thinking, does your brain feel "hazy" or "slow" compared to how you performed 5–10 years ago?</h2>
+        <div class="options">
+          <button class="option" data-value="1" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">A</span><span class="option__text">No—I'm as sharp as ever, maybe sharper</span></span></button>
+          <button class="option" data-value="2" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">B</span><span class="option__text">Slightly—I notice a minor lag sometimes</span></span></button>
+          <button class="option" data-value="3" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">C</span><span class="option__text">Noticeably—my "processing speed" has dropped significantly</span></span></button>
+          <button class="option" data-value="4" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">D</span><span class="option__text">Severely—I feel like a different person mentally</span></span></button>
+        </div>
+      </div>
+
+      <!-- QUESTION 5 (Weighted ×1.5) -->
+      <div class="question" data-question="5">
+        <span class="question__category">Cellular Recovery Indicator<span class="question__category-line"></span></span>
+        <h2 class="question__text">After a full weekend of rest (no work, decent sleep), how do you feel on Monday morning?</h2>
+        <div class="options">
+          <button class="option" data-value="1.5" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">A</span><span class="option__text">Fully recharged—ready to tackle the week</span></span></button>
+          <button class="option" data-value="3" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">B</span><span class="option__text">Somewhat better—but not 100%</span></span></button>
+          <button class="option" data-value="4.5" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">C</span><span class="option__text">About the same as Friday—weekends don't seem to restore me</span></span></button>
+          <button class="option" data-value="6" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">D</span><span class="option__text">Worse—I dread the week ahead and feel more depleted than before</span></span></button>
+        </div>
+      </div>
+
+      <!-- QUESTION 6 (Weighted ×1.5) -->
+      <div class="question" data-question="6">
+        <span class="question__category">Chronic Load Indicator<span class="question__category-line"></span></span>
+        <h2 class="question__text">In the past 5 years, which best describes your typical work pattern?</h2>
+        <div class="options">
+          <button class="option" data-value="1.5" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">A</span><span class="option__text">Consistent 40–50 hour weeks with clear boundaries</span></span></button>
+          <button class="option" data-value="3" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">B</span><span class="option__text">Frequent crunch periods, but with recovery time between</span></span></button>
+          <button class="option" data-value="4.5" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">C</span><span class="option__text">Sustained high-intensity with little break—it's just how my industry works</span></span></button>
+          <button class="option" data-value="6" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">D</span><span class="option__text">I've been in overdrive for years—I can't remember the last time I wasn't "on"</span></span></button>
+        </div>
+      </div>
+
+      <!-- QUESTION 7 -->
+      <div class="question" data-question="7">
+        <span class="question__category">Experience &amp; Readiness Indicator<span class="question__category-line"></span></span>
+        <h2 class="question__text">Have you tried brain-supporting supplements, nootropics, or cognitive enhancers before? If so, how would you describe your experience?</h2>
+        <div class="options">
+          <button class="option" data-value="2" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">A</span><span class="option__text">Never tried any—this would be my first</span></span></button>
+          <button class="option" data-value="3" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">B</span><span class="option__text">Tried them, but didn't notice a difference</span></span></button>
+          <button class="option" data-value="3" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">C</span><span class="option__text">Had some results, but nothing consistent or lasting</span></span></button>
+          <button class="option" data-value="1" onclick="selectOption(this)"><span class="option__marker"><svg class="option__marker-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="option__content"><span class="option__label">D</span><span class="option__text">Currently using something that works well for me</span></span></button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="quiz__nav">
+        <button class="quiz__btn quiz__btn--back" id="btn-back" onclick="goBack()" style="visibility:hidden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</button>
+        <button class="quiz__btn quiz__btn--next" id="btn-next" onclick="goNext()">Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="quiz__disclaimer">This assessment evaluates patterns of cognitive energy and recovery under sustained professional load. It does not diagnose medical conditions. If you have concerns about your health, consult a qualified healthcare provider.</div>
+  </div>
+</div>
+
+<!-- ========== SCREEN 3: ANALYSIS (CENTERED) ========== -->
+<div id="screen-analysis" class="screen screen--dark">
+  <div class="diag-header">
+    <div class="diag-header__brand"><div class="diag-header__logo">S</div><span class="diag-header__title">Supphoria Labs</span></div>
+    <span class="diag-header__version">Processing</span>
+  </div>
+  <div class="analysis">
+    <div class="analysis__inner">
+      <div class="analysis__icon"><div class="analysis__icon-ring" id="analysis-spinner"></div></div>
+      <p class="analysis__title">Analyzing Your Responses</p>
+      <div class="analysis__items">
+        <div class="analysis__item" id="analysis-0"><span class="analysis__item-status">[ WAITING ]</span><span class="analysis__item-label">FOCUS & RETENTION PATTERNS</span></div>
+        <div class="analysis__item" id="analysis-1"><span class="analysis__item-status">[ WAITING ]</span><span class="analysis__item-label">MITOCHONDRIAL EFFICIENCY</span></div>
+        <div class="analysis__item" id="analysis-2"><span class="analysis__item-status">[ WAITING ]</span><span class="analysis__item-label">OXIDATIVE LOAD INDICATORS</span></div>
+        <div class="analysis__item" id="analysis-3"><span class="analysis__item-status">[ WAITING ]</span><span class="analysis__item-label">COGNITIVE DEBT PROFILE</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RESULTS A: OPTIMIZED PERFORMER (7-14) — UNCHANGED ========== -->
+<div id="results-low" class="results">
+  <div class="results__hero">
+    <div class="results__hero-inner">
+      <div class="results__hero-copy">
+        <div class="results__profile-badge">Assessment Complete</div>
+        <p class="results__score-label">Your Cognitive Debt Profile</p>
+        <h1 class="results__profile-name">The Optimized Performer</h1>
+        <p class="results__profile-sub">Good news: Your responses suggest your cognitive and cellular energy systems are functioning well.</p>
+      </div>
+    </div>
+  </div>
+  <div class="results__content">
+    <div class="results__section">
+      <span class="results__section-label">Assessment Results</span>
+      <h2 class="results__section-title">You're in Good Shape</h2>
+      <p class="results__text">Based on your responses, you're not experiencing significant cognitive debt. Your focus is solid, your recovery is working, and your mental energy appears stable throughout the day.</p>
+      <p class="results__text">That's increasingly rare for professionals in demanding fields—so whatever you're doing, keep doing it.</p>
+      <p class="results__text">Most professionals who score in this range do so because they've already built strong recovery habits. The risk isn't current performance—it's maintaining this edge under future load.</p>
+    </div>
+    <div class="results__section">
+      <span class="results__section-label">Recommendation</span>
+      <h2 class="results__section-title">Should You Consider Methylene Blue?</h2>
+      <p class="results__text">Some high-performers in your position use low-dose Methylene Blue not as a fix, but as <strong>cellular insurance</strong>—supporting mitochondrial efficiency before debt accumulates.</p>
+      <p class="results__text">The research on Methylene Blue's antioxidant and mitochondrial-supporting effects suggests potential benefits for long-term brain health and cellular protection—even for those not currently experiencing issues. Think of it as maintenance for a high-performance system, not repair for a broken one.</p>
+      <p class="results__text">If you're interested in exploring MB as part of a prevention or optimization protocol, our single-bottle option lets you try it without a larger commitment.</p>
+    </div>
+    <div class="results__cta-section">
+      <div class="results__cta-card">
+        <h3 class="results__cta-title">Explore Single Bottle</h3>
+        <p class="results__cta-desc">One bottle of Supphoria Methylene Blue Drops—a 60-day supply at standard dosing. Pharmaceutical-grade purity, precision dosing.</p>
+        <a href="/products/supphoria-methylene-blue-drops" class="results__cta-btn">Explore Single Bottle <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="results__footer-wrap"><div class="results__footer">This assessment evaluates patterns of cognitive energy and recovery under sustained professional load. It is informational only and does not diagnose medical conditions.<br><br>These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.<br><br>Medication caution: Do not use Methylene Blue with SSRIs, SNRIs, MAOIs, or other serotonergic agents. Consult your clinician before use if you take any medications or have underlying health conditions.</div></div>
+</div>
+
+<!-- ========== RESULTS B: HAZY HIGH-ACHIEVER (15-21) — SKIM-DEEP + CONTINUITY ========== -->
+<div id="results-moderate" class="results">
+  <div class="results__hero">
+    <div class="results__hero-inner results__hero-inner--has-image">
+      <div class="results__hero-copy">
+      <div class="results__profile-badge">Assessment Complete</div>
+      <p class="results__score-label">Your Cognitive Debt Profile</p>
+      <h1 class="results__profile-name">The Hazy High-Achiever</h1>
+      <p class="results__profile-sub">Your responses suggest you may be operating in a state of Cellular Energy Deficit—your brain's "power plants" are underperforming.</p>
+
+      <!-- A) SCORECARD -->
+      <div class="results__scorecard">
+        <div class="scorecard__title">Diagnostic Summary</div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Mitochondrial Efficiency</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:30%"></div></div>
+          <span class="scorecard__chip scorecard__chip--low">Low</span>
+        </div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Cognitive Retention</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:50%"></div></div>
+          <span class="scorecard__chip scorecard__chip--moderate">Moderate</span>
+        </div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Recovery Capacity</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:28%"></div></div>
+          <span class="scorecard__chip scorecard__chip--low">Low</span>
+        </div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Total Cognitive Debt</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:55%"></div></div>
+          <span class="scorecard__chip scorecard__chip--moderate">Moderate (Compounding)</span>
+        </div>
+      </div>
+      </div><!-- /.results__hero-copy -->
+      <!-- E1) Hero bottle image -->
+      <div class="results__hero-media">
+        <img src="PLACEHOLDER_BOTTLE_IMAGE.webp" width="420" height="520" alt="Supphoria Methylene Blue Drops bottle" loading="eager">
+      </div>
+    </div>
+  </div>
+
+  <div class="results__content">
+
+    <!-- B) EXECUTIVE SUMMARY -->
+    <div class="results__summary">
+      <div class="results__summary-box">
+        <div class="results__summary-title">[ Summary Diagnosis ]</div>
+        <p class="results__summary-text">Your profile indicates a pattern of declining cellular energy output—not a motivation or discipline problem. Your mitochondria show signs of inefficiency consistent with sustained cognitive load, leading to electron leakage in the energy production chain.</p>
+        <p class="results__summary-text">This pattern is well-documented in research and is addressable with targeted mitochondrial support.</p>
+        <p class="results__summary-permission">You don't need to read every detail below — it's included for transparency.</p>
+      </div>
+    </div>
+
+    <!-- H) SOFT CTA PREVIEW -->
+    <p class="results__soft-cta"><strong>Recommended next step based on your profile:</strong> a structured 60-day mitochondrial restore protocol using pharmaceutical-grade Methylene Blue.</p>
+
+    <!-- C) DEPTH NAV -->
+    <div class="results__depth-nav">
+      <span>Choose your depth:</span>
+      <a href="#mod-cta">Jump to Recommended Protocol</a>
+      <a href="#mod-science">View the Science & Evidence</a>
+    </div>
+
+    <!-- Validation -->
+    <div class="results__section">
+      <span class="results__section-label">What This Means</span>
+      <h2 class="results__section-title">You're Not Losing Your Edge. You're Experiencing Something More Specific—and Fixable.</h2>
+      <p class="results__text">Your brain hasn't changed. Your neurons are still there. Your intelligence is intact. But the <strong>energy supply</strong> powering those neurons? It's running low.</p>
+      <p class="results__text">You've likely noticed it creeping in: the afternoon fog that coffee can't cut through. The feeling that your "processing speed" has dropped a gear. Reading the same paragraph twice. Walking into rooms and forgetting why.</p>
+
+      <div class="results__callout"><strong>Bottom line:</strong> Your brain isn't failing — it's underpowered. The hardware is fine; the power supply is depleted.</div>
+
+      <p class="results__text">You've probably been to a doctor. Maybe had bloodwork done. And they told you everything looks fine. But you <strong>know</strong> something is off. You're not imagining it.</p>
+      <p class="results__text">This isn't aging. This isn't "just stress." This is what happens when high-performing professionals push their cellular machinery past its limits for years—without the right support to recover.</p>
+      <p class="results__text">We call it <strong>Cognitive Debt.</strong> And like financial debt, it compounds. The longer it goes unaddressed, the more interest you pay—in foggy mornings, missed insights, and the quiet fear that your best years might be behind you.</p>
+      <p class="results__text">They're not. But your mitochondria need a reset.</p>
+
+      <div class="results__callout"><strong>Bottom line:</strong> Standard bloodwork doesn't measure mitochondrial efficiency. That's why doctors say "everything's fine" while you feel anything but.</div>
+    </div>
+
+    <!-- D) SCIENCE ACCORDION -->
+    <div class="results__accordion" id="mod-science">
+      <button class="accordion__btn" aria-expanded="false" aria-controls="mod-science-panel">
+        <span class="accordion__btn-text">+ View Cellular Mechanism & Clinical Evidence</span>
+        <em class="accordion__btn-icon">+</em>
+      </button>
+      <div class="accordion__panel" id="mod-science-panel" role="region">
+        <div class="accordion__panel-inner">
+          <div class="results__section" style="border-top:none;padding-top:0">
+            <span class="results__section-label">The Science</span>
+            <h2 class="results__section-title">Why Your Brain Is "Leaking" Energy</h2>
+            <p class="results__text">According to neurological researcher Dr. John Lieurance, cognitive decline doesn't always start with disease—it often starts with energy failure.</p>
+            <div class="results__quote">
+              <p>"When mitochondria become inefficient, the brain doesn't have the energy to function properly. That's when people experience brain fog, mental fatigue, and declining cognitive performance—even though nothing is 'clinically wrong.'"</p>
+              <cite>— Dr. John Lieurance</cite>
+            </div>
+            <p class="results__text">Your responses indicate this exact pattern: high output, low recovery, and mounting cognitive debt.</p>
+            <p class="results__text">Every cell in your body contains mitochondria—tiny power plants that produce ATP, the molecule your cells use as fuel. Your brain, despite being only 2% of your body weight, consumes <strong>20% of your total energy output.</strong></p>
+            <p class="results__text">When you're young and unstressed, this system runs efficiently. But years of chronic stress and cortisol exposure, sleep debt, cognitive overload, and oxidative damage cause your mitochondria to become less efficient. They start "leaking" electrons in the energy production process. Less ATP gets made. More harmful free radicals get produced.</p>
+            <p class="results__text">The result? Brain fog. Mental fatigue. The feeling that your mind is running on 1% battery—even after a full night's sleep.</p>
+            <p class="results__text"><strong>This is the cellular reality behind "burnout."</strong> Your brain isn't broken. It's underpowered.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intervention -->
+    <div class="results__section">
+      <span class="results__section-label">The Intervention</span>
+      <h2 class="results__section-title">Methylene Blue as a "Backup Generator"</h2>
+      <p class="results__text">Methylene Blue is one of the oldest synthetic compounds in medicine—first used in 1891, still FDA-approved today for specific medical uses. But in the last decade, researchers have discovered something remarkable about its effects at <strong>low doses</strong>:</p>
+      <p class="results__text"><strong>It acts as a direct electron donor in the mitochondrial electron transport chain.</strong></p>
+      <p class="results__text">In plain English: Methylene Blue functions like a "backup generator" for your cellular power plants. When your mitochondria are struggling to produce energy efficiently, MB steps in to donate electrons directly to the energy production process, bypass damaged or sluggish components of the chain, reduce the oxidative stress that damages brain cells, and support ATP production—the actual "fuel" your neurons need.</p>
+
+      <div class="results__callout"><strong>Bottom line:</strong> MB doesn't mask fatigue like caffeine. It addresses the cellular source — restoring electron flow where your mitochondria have become inefficient.</div>
+
+      <p class="results__text">A 2016 study published in <em>Radiology</em> found that a single low dose of Methylene Blue improved short-term memory performance by 7% in healthy adults—and showed increased activity in brain regions responsible for attention and memory on fMRI scans.</p>
+      <p class="results__text">This isn't a stimulant. It doesn't "mask" fatigue like caffeine. It addresses the <strong>source</strong> of cognitive fatigue at the cellular level.</p>
+    </div>
+
+    <!-- F) COMPARISON TABLE + GRID CHECKS -->
+    <div class="results__section">
+      <span class="results__section-label">Why Supphoria</span>
+      <h2 class="results__section-title">Not Just Any Methylene Blue</h2>
+      <p class="results__text">Not all Methylene Blue is safe for human consumption. The Methylene Blue sold for aquariums, laboratory staining, or industrial use often contains heavy metals (lead, mercury), formaldehyde carriers, and impurities that can be toxic when ingested.</p>
+      <p class="results__text">Some supplement brands have been caught selling this industrial-grade product—shipping from overseas with falsified "Made in USA" labels.</p>
+
+      <table class="results__compare-table">
+        <thead>
+          <tr><th>Specification</th><th>Industrial Grade (Standard)</th><th>Supphoria USP-Grade</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Purity</td><td>~85–95% (variable)</td><td>≥99.9% USP pharmaceutical grade</td></tr>
+          <tr><td>Stabilizers</td><td>May contain formaldehyde</td><td>Formaldehyde-free, verified by third-party lab</td></tr>
+          <tr><td>Contaminant Risk</td><td>Heavy metals (lead, mercury) possible</td><td>Tested negative for lead, mercury, arsenic</td></tr>
+          <tr><td>Dosing Precision</td><td>Inconsistent concentration</td><td>10 mg/mL with graduated dropper</td></tr>
+          <tr><td>Intended Use</td><td>Aquarium, laboratory, industrial</td><td>Human dietary supplement (GMP facility)</td></tr>
+        </tbody>
+      </table>
+
+      <button class="results__coa-link" onclick="openCOA()" aria-label="View Certificate of Analysis PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> View Certificate of Analysis (COA)</button>
+
+      <div class="results__checks">
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>USP Pharmaceutical Grade</strong> — 99.9%+ purity, the same standard used in medical applications</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Formaldehyde-Free</strong> — Verified by third-party lab testing</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Heavy Metal Tested</strong> — No lead, mercury, or arsenic</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Made in USA</strong> — Produced in a GMP-certified, FDA-registered facility</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Third-Party Lab Verified</strong> — Every batch tested for purity and potency</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Precision Dosing</strong> — 10mg per mL with graduated dropper for accurate measurement</span></div>
+      </div>
+      <p class="results__text">When you're putting something in your body to support your brain, purity isn't optional. It's everything.</p>
+    </div>
+
+    <!-- G) BLUE TONGUE FAQ -->
+    <div class="results__micro-faq">
+      <div class="micro-faq__card">
+        <div class="micro-faq__title">Will it turn my tongue blue?</div>
+        <p class="micro-faq__text">Sometimes—briefly. It's harmless and fades quickly. To avoid it, mix your dose into a drink.</p>
+      </div>
+    </div>
+
+    <!-- G) PROTOCOL CTA — SCOPE 2: EXECUTIVE CONTINUITY -->
+    <div class="results__cta-section" id="mod-cta">
+      <div class="results__cta-card">
+        <img src="PLACEHOLDER_BOTTLE_IMAGE.webp" width="120" height="149" alt="Supphoria bottle" class="results__cta-thumb" loading="lazy">
+        <div class="protocol__header">System Restore Protocol: Hazy High-Achiever</div>
+        <span class="results__section-label">Your Recommended Protocol</span>
+        <h3 class="results__cta-title">Executive Continuity Protocol (60 Days)</h3>
+        <p class="results__cta-desc">Continuity Protocol (60 Days) — built for travel + long workdays. Clinical outcomes depend on consistency, and consistency depends on logistics.</p>
+
+        <!-- SCOPE 2: Continuity Summary Box -->
+        <div class="continuity__box">
+          <div class="continuity__label">[ Recommended: Executive Continuity Protocol ]</div>
+          <p class="continuity__text"><strong>Objective:</strong> Zero-gap adherence at the standard 1 mL daily dose.</p>
+          <p class="continuity__text">The biggest failure point for high-performers is the "Friday–Monday Gap"—forgetting your bottle at the office over the weekend or leaving it at home during a business trip.</p>
+          <p class="continuity__text">Mitochondrial repair relies on uninterrupted consistency. Dual placement (Home + Office/Travel) ensures your daily dose is always available so the full 60-day protocol is completed without interruption.</p>
+        </div>
+
+        <!-- SCOPE 2: Protocol phases (consistency, not titration) -->
+        <div class="protocol__phases">
+          <div class="protocol__phase">
+            <div class="protocol__phase-label">Phase 1 · Days 1–14</div>
+            <div class="protocol__phase-title">Baseline</div>
+            <p class="protocol__phase-desc">Establish your daily routine at 1 mL/day. Place bottles in both locations.</p>
+          </div>
+          <div class="protocol__phase">
+            <div class="protocol__phase-label">Phase 2 · Days 15–60</div>
+            <div class="protocol__phase-title">Optimization</div>
+            <p class="protocol__phase-desc">Maintain consistent daily protocol. Most users report noticeable changes in this phase.</p>
+          </div>
+        </div>
+
+        <!-- SCOPE 2: Dosing Clarity -->
+        <div class="protocol__dosing">
+          <strong>Daily Dose:</strong> 1 mL (10 mg) once per day<br>
+          <em>Important: This protocol is built around low-dose consistency—not higher intake.</em>
+        </div>
+
+        <p class="results__text" style="font-size:14px;color:var(--sp-gray);text-align:center;margin-bottom:0"><em>This protocol is designed as a restore phase—not a lifetime dependency. Many users reassess after 60 days to determine if continued support is needed.</em></p>
+
+        <!-- SCOPE 2: Updated Includes -->
+        <div class="results__cta-includes">
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>2 bottles for dual placement (Home + Office/Travel) to protect daily continuity (standard 1 mL/day protocol)</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Precision dosing &amp; consistency guide</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Protocol instructions for optimal timing and use</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Access to our Cognitive Optimization resource guide</span></div>
+        </div>
+
+        <!-- SCOPE 2: Microcopy -->
+        <p class="protocol__micro">Two bottles are for dual placement—not increased daily intake.</p>
+
+        <div class="results__med-caution">Medication caution: Do not use with SSRIs/SNRIs/MAOIs or other serotonergic agents. Consult your clinician.</div>
+
+        <a href="/products/supphoria-methylene-blue-drops?variant=buy2" class="results__cta-btn">Secure Executive Continuity Protocol <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="results__footer-wrap"><div class="results__footer">This assessment evaluates patterns of cognitive energy and recovery under sustained professional load. It is informational only and does not diagnose medical conditions.<br><br>These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.<br><br>Medication caution: Do not use Methylene Blue with SSRIs, SNRIs, MAOIs, or other serotonergic agents. Consult your clinician before use if you take any medications or have underlying health conditions.</div></div>
+</div>
+
+<!-- ========== RESULTS C: OVERDRAFTED EXECUTIVE (22-26) — SKIM-DEEP ========== -->
+<div id="results-high" class="results">
+  <div class="results__hero">
+    <div class="results__hero-inner results__hero-inner--has-image">
+      <div class="results__hero-copy">
+      <div class="results__profile-badge">Assessment Complete</div>
+      <p class="results__score-label">Your Cognitive Debt Profile</p>
+      <h1 class="results__profile-name">The Overdrafted Executive</h1>
+      <p class="results__profile-sub">Your responses indicate you're operating in significant Cellular Energy Deficit—you've been borrowing cognitive energy from tomorrow to pay for today.</p>
+
+      <!-- A) SCORECARD -->
+      <div class="results__scorecard">
+        <div class="scorecard__title">Diagnostic Summary</div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Mitochondrial Efficiency</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:22%"></div></div>
+          <span class="scorecard__chip scorecard__chip--low">Low</span>
+        </div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Cognitive Retention</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:35%"></div></div>
+          <span class="scorecard__chip scorecard__chip--low">Low–Moderate</span>
+        </div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Recovery Capacity</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:15%"></div></div>
+          <span class="scorecard__chip scorecard__chip--critical">Critical</span>
+        </div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Total Cognitive Debt</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:72%"></div></div>
+          <span class="scorecard__chip scorecard__chip--high">High (Compounding)</span>
+        </div>
+      </div>
+      </div><!-- /.results__hero-copy -->
+      <div class="results__hero-media">
+        <img src="PLACEHOLDER_BOTTLE_IMAGE.webp" width="420" height="520" alt="Supphoria Methylene Blue Drops bottle" loading="eager">
+      </div>
+    </div>
+  </div>
+
+  <div class="results__content">
+
+    <!-- B) EXECUTIVE SUMMARY -->
+    <div class="results__summary">
+      <div class="results__summary-box">
+        <div class="results__summary-title">[ Summary Diagnosis ]</div>
+        <p class="results__summary-text">Your profile indicates significant mitochondrial inefficiency consistent with prolonged cognitive overload and inadequate cellular recovery. Electron leakage in the energy production chain is likely contributing to persistent brain fog, reduced stamina, and impaired recovery.</p>
+        <p class="results__summary-text">This is not a willpower or aging issue. It is a cellular energy pattern that is well-documented and addressable with sustained mitochondrial support.</p>
+        <p class="results__summary-permission">You don't need to read every detail below — it's included for transparency.</p>
+      </div>
+    </div>
+
+    <!-- H) SOFT CTA PREVIEW -->
+    <p class="results__soft-cta"><strong>Recommended next step based on your profile:</strong> a structured 90-day mitochondrial restore protocol using pharmaceutical-grade Methylene Blue.</p>
+
+    <!-- C) DEPTH NAV -->
+    <div class="results__depth-nav">
+      <span>Choose your depth:</span>
+      <a href="#high-cta">Jump to Recommended Protocol</a>
+      <a href="#high-science">View the Science & Evidence</a>
+    </div>
+
+    <!-- Validation -->
+    <div class="results__section">
+      <span class="results__section-label">What This Means</span>
+      <h2 class="results__section-title">Let's Be Direct: You've Been Running on Fumes for a While Now.</h2>
+      <p class="results__text">You're still performing. Still delivering. Still hitting targets that would exhaust most people. But you know—even if you haven't said it out loud—that something has shifted.</p>
+      <p class="results__text">The sharpness that used to come effortlessly now requires effort. The mental stamina that carried you through 12-hour days now fades by mid-afternoon. You've become an expert at <strong>appearing</strong> fully present while internally running on 30% capacity.</p>
+
+      <div class="results__callout"><strong>Bottom line:</strong> You're not burned out from working hard. Your mitochondria are depleted from years of producing energy without adequate recovery support.</div>
+
+      <p class="results__text">And here's the part that might scare you most: <strong>rest doesn't fix it anymore.</strong></p>
+      <p class="results__text">Weekends don't reset you. Vacations don't restore you. You come back from time off feeling... the same. Or worse.</p>
+      <p class="results__text">Maybe you've seen a doctor. Had the bloodwork done. Been told "everything looks normal." But you <strong>know</strong> something is wrong—even if the tests can't find it.</p>
+      <p class="results__text">This is <strong>Cognitive Debt</strong> in its advanced form. You've been withdrawing from your cellular energy reserves for years without making deposits. The balance is critically low. And caffeine, willpower, and "pushing through" are no longer viable strategies—they're just different ways of going deeper into debt.</p>
+      <p class="results__text">The good news? This is fixable. But not by working harder or resting more. Your mitochondria need targeted support to rebuild their capacity.</p>
+
+      <div class="results__callout"><strong>Bottom line:</strong> When rest no longer restores you, the problem isn't behavioral — it's cellular. Your recovery systems need direct support.</div>
+    </div>
+
+    <!-- D) SCIENCE ACCORDION -->
+    <div class="results__accordion" id="high-science">
+      <button class="accordion__btn" aria-expanded="false" aria-controls="high-science-panel">
+        <span class="accordion__btn-text">+ View Cellular Mechanism & Clinical Evidence</span>
+        <em class="accordion__btn-icon">+</em>
+      </button>
+      <div class="accordion__panel" id="high-science-panel" role="region">
+        <div class="accordion__panel-inner">
+          <div class="results__section" style="border-top:none;padding-top:0">
+            <span class="results__section-label">The Science</span>
+            <h2 class="results__section-title">Your Mitochondria Are in "Overdraft Protection"</h2>
+            <p class="results__text">Many professionals assume brain fog is stress, aging, or burnout they just need to "push through." But neurological research points elsewhere.</p>
+            <div class="results__quote">
+              <p>"When mitochondria become inefficient, the brain doesn't have the energy to function properly. That's when people experience brain fog, mental fatigue, and declining cognitive performance—even though nothing is 'clinically wrong.'"</p>
+              <cite>— Dr. John Lieurance</cite>
+            </div>
+            <p class="results__text">This is not a motivation problem. It's an energy problem. Your brain is the most energy-hungry organ in your body. It contains roughly 86 billion neurons, and each one depends on mitochondria—cellular power plants—to produce the ATP energy it needs to fire, connect, and think.</p>
+            <p class="results__text"><strong>Chronic stress</strong> floods your system with cortisol, which damages mitochondrial membranes and reduces their efficiency. <strong>Sleep debt</strong> prevents the cellular repair processes that keep mitochondria healthy. <strong>Oxidative stress</strong> from overworked cellular machinery creates free radicals that further damage the very organelles trying to produce energy.</p>
+            <p class="results__text">The result is a vicious cycle: damaged mitochondria produce less energy, which makes everything harder, which creates more stress, which damages mitochondria further.</p>
+            <p class="results__text"><strong>Your brain isn't failing. It's underpowered</strong>—running in a kind of cellular "safe mode" because the energy supply can't meet demand.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intervention -->
+    <div class="results__section">
+      <span class="results__section-label">The Intervention</span>
+      <h2 class="results__section-title">Recharging Your Cellular Power Supply</h2>
+      <p class="results__text">Methylene Blue has been used in medicine since 1891. It's FDA-approved for specific conditions. And over the last two decades, researchers have discovered that at low doses, it does something remarkable for mitochondrial function:</p>
+      <p class="results__text"><strong>It acts as an alternative electron carrier in the mitochondrial electron transport chain.</strong></p>
+
+      <div class="results__callout"><strong>Bottom line:</strong> MB functions as a "backup generator" — donating electrons directly where your damaged mitochondria can no longer deliver them efficiently.</div>
+
+      <p class="results__text">When parts of your mitochondria are damaged or sluggish, electrons get "stuck" or "leak" out of the energy production process. ATP production drops. Harmful free radicals increase. Methylene Blue can step into this process and <strong>donate electrons directly</strong> where they're needed, bypassing damaged components, <strong>improve the efficiency</strong> of ATP production overall, and act as a <strong>potent antioxidant</strong>, neutralizing the free radicals that damage brain cells.</p>
+      <p class="results__text">A peer-reviewed study found that low-dose MB improved memory retention by over 100% in animal models by increasing mitochondrial enzyme activity in the brain. A 2016 human study showed a single dose improved short-term memory by 7% and increased fMRI activity in attention and memory centers.</p>
+      <p class="results__text">This isn't a stimulant. It won't give you jitters or crashes. It works at the cellular level—addressing the <strong>source</strong> of cognitive fatigue rather than masking the symptoms.</p>
+    </div>
+
+    <!-- F) COMPARISON TABLE + GRID CHECKS -->
+    <div class="results__section">
+      <span class="results__section-label">Why Supphoria</span>
+      <h2 class="results__section-title">The Purity Problem: Why Source Matters</h2>
+      <p class="results__text">Methylene Blue is available from many sources—but most of it was never meant for human consumption. Industrial-grade MB often contains heavy metals including lead and mercury, formaldehyde as a stabilizer, and impurities that can be toxic when ingested regularly.</p>
+      <p class="results__text">Some supplement companies have been caught repackaging this industrial product and selling it as "pharmaceutical grade."</p>
+
+      <table class="results__compare-table">
+        <thead>
+          <tr><th>Specification</th><th>Industrial Grade (Standard)</th><th>Supphoria USP-Grade</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Purity</td><td>~85–95% (variable)</td><td>≥99.9% USP pharmaceutical grade</td></tr>
+          <tr><td>Stabilizers</td><td>May contain formaldehyde</td><td>Formaldehyde-free, verified by third-party lab</td></tr>
+          <tr><td>Contaminant Risk</td><td>Heavy metals (lead, mercury) possible</td><td>Tested negative for lead, mercury, arsenic</td></tr>
+          <tr><td>Dosing Precision</td><td>Inconsistent concentration</td><td>10 mg/mL with graduated dropper</td></tr>
+          <tr><td>Intended Use</td><td>Aquarium, laboratory, industrial</td><td>Human dietary supplement (GMP facility)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="results__checks">
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>USP Pharmaceutical Grade</strong> — 99.9%+ pure, meeting pharmacopeia standards for medical use</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Third-Party Lab Tested</strong> — Every batch verified for purity, potency, and absence of contaminants</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Formaldehyde-Free</strong> — Confirmed by independent testing</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Heavy Metal Verified</strong> — Tested negative for lead, mercury, arsenic</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>GMP-Certified Facility</strong> — Manufactured in an FDA-registered US facility</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Precision Liquid Format</strong> — 10mg/mL concentration with graduated dropper for accurate dosing</span></div>
+      </div>
+      <p class="results__text">For a compound you're taking to support your brain, there's no room for compromise on purity. Supphoria is the no-compromise choice.</p>
+    </div>
+
+    <div class="results__micro-faq">
+      <div class="micro-faq__card">
+        <div class="micro-faq__title">Will it turn my tongue blue?</div>
+        <p class="micro-faq__text">Sometimes—briefly. It's harmless and fades quickly. To avoid it, mix your dose into a drink.</p>
+      </div>
+    </div>
+
+    <!-- G) PROTOCOL CTA -->
+    <div class="results__cta-section" id="high-cta">
+      <div class="results__cta-card">
+        <img src="PLACEHOLDER_BOTTLE_IMAGE.webp" width="120" height="149" alt="Supphoria bottle" class="results__cta-thumb" loading="lazy">
+        <div class="protocol__header">System Restore Protocol: Overdrafted Executive</div>
+        <span class="results__section-label">Your Recommended Protocol</span>
+        <h3 class="results__cta-title">The 90-Day System Restore</h3>
+        <p class="results__cta-desc">Based on your Cognitive Debt profile, half-measures won't cut it. You've been accumulating this cellular energy deficit for years—possibly decades. Your mitochondria need sustained support to rebuild capacity and restore efficient energy production.</p>
+
+        <div class="protocol__phases">
+          <div class="protocol__phase">
+            <div class="protocol__phase-label">Phase 1 · Days 1–14</div>
+            <div class="protocol__phase-title">Loading & Titration</div>
+            <p class="protocol__phase-desc">Start low, increase gradually as tolerated. Follow the included dosing guide.</p>
+          </div>
+          <div class="protocol__phase">
+            <div class="protocol__phase-label">Phase 2 · Days 15–90</div>
+            <div class="protocol__phase-title">Optimization</div>
+            <p class="protocol__phase-desc">Maintain consistent daily protocol. Mitochondrial adaptation occurs during sustained use.</p>
+          </div>
+        </div>
+
+        <p class="results__text" style="font-size:14px;color:var(--sp-gray);text-align:center;margin-bottom:0"><em>This protocol is designed as a restore phase—not a lifetime dependency. Many users reassess after 90 days to determine if continued support is needed.</em></p>
+
+        <div class="results__cta-includes">
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>3 bottles of Supphoria Methylene Blue Drops (90-day supply)</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Precision dosing guide with gradual titration schedule</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Complete protocol instructions for optimal timing and absorption</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Access to our full Cognitive Optimization resource library</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Priority support for protocol questions</span></div>
+        </div>
+
+        <div class="results__med-caution">Medication caution: Do not use with SSRIs/SNRIs/MAOIs or other serotonergic agents. Consult your clinician.</div>
+
+        <a href="/products/supphoria-methylene-blue-drops?variant=buy3" class="results__cta-btn">Activate My 90-Day Protocol <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="results__footer-wrap"><div class="results__footer">This assessment evaluates patterns of cognitive energy and recovery under sustained professional load. It is informational only and does not diagnose medical conditions.<br><br>These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.<br><br>Medication caution: Do not use Methylene Blue with SSRIs, SNRIs, MAOIs, or other serotonergic agents. Consult your clinician before use if you take any medications or have underlying health conditions.</div></div>
+</div>
+
+<!-- ========== RESULTS D: ADVANCED COGNITIVE DEBT (27-31) — SKIM-DEEP ========== -->
+<div id="results-advanced" class="results">
+  <div class="results__hero">
+    <div class="results__hero-inner results__hero-inner--has-image">
+      <div class="results__hero-copy">
+      <div class="results__profile-badge">Assessment Complete</div>
+      <p class="results__score-label">Your Cognitive Debt Profile</p>
+      <h1 class="results__profile-name">Advanced Cognitive Debt Profile</h1>
+      <p class="results__profile-sub">Your responses indicate you're operating in advanced Cellular Energy Deficit—your system isn't just tired, it's experiencing cellular-level oxidative stress.</p>
+
+      <!-- A) SCORECARD -->
+      <div class="results__scorecard">
+        <div class="scorecard__title">Diagnostic Summary</div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Mitochondrial Efficiency</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:12%"></div></div>
+          <span class="scorecard__chip scorecard__chip--critical">Critical</span>
+        </div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Cognitive Retention</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:25%"></div></div>
+          <span class="scorecard__chip scorecard__chip--low">Low</span>
+        </div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Recovery Capacity</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:10%"></div></div>
+          <span class="scorecard__chip scorecard__chip--critical">Critical</span>
+        </div>
+        <div class="scorecard__row">
+          <span class="scorecard__label">Total Cognitive Debt</span>
+          <div class="scorecard__bar"><div class="scorecard__fill" style="width:88%"></div></div>
+          <span class="scorecard__chip scorecard__chip--critical">Severe (Compounding)</span>
+        </div>
+      </div>
+      </div><!-- /.results__hero-copy -->
+      <div class="results__hero-media">
+        <img src="PLACEHOLDER_BOTTLE_IMAGE.webp" width="420" height="520" alt="Supphoria Methylene Blue Drops bottle" loading="eager">
+      </div>
+    </div>
+  </div>
+
+  <div class="results__content">
+
+    <!-- B) EXECUTIVE SUMMARY -->
+    <div class="results__summary">
+      <div class="results__summary-box">
+        <div class="results__summary-title">[ Summary Diagnosis ]</div>
+        <p class="results__summary-text">Your profile indicates advanced mitochondrial depletion — not a behavioral or motivational issue. Your cellular energy systems show patterns consistent with years of sustained cognitive overload, leading to significant electron leakage, oxidative accumulation, and impaired ATP production.</p>
+        <p class="results__summary-text">This level of cellular energy deficit requires sustained, targeted intervention. The pattern is serious but well-documented and addressable.</p>
+        <p class="results__summary-permission">You don't need to read every detail below — it's included for transparency.</p>
+      </div>
+    </div>
+
+    <!-- H) SOFT CTA PREVIEW -->
+    <p class="results__soft-cta"><strong>Recommended next step based on your profile:</strong> a structured 90-day mitochondrial restore protocol using pharmaceutical-grade Methylene Blue.</p>
+
+    <!-- C) DEPTH NAV -->
+    <div class="results__depth-nav">
+      <span>Choose your depth:</span>
+      <a href="#adv-cta">Jump to Recommended Protocol</a>
+      <a href="#adv-science">View the Science & Evidence</a>
+    </div>
+
+    <!-- Validation -->
+    <div class="results__section">
+      <span class="results__section-label">What This Means</span>
+      <h2 class="results__section-title">We're Not Going to Sugarcoat This.</h2>
+      <p class="results__text">Your quiz responses paint a picture of someone who has pushed past every reasonable limit—for a long time. You're not experiencing "normal stress" or "needing a vacation." You're in a state of chronic cellular depletion that weekends, sleep, and willpower cannot fix.</p>
+      <p class="results__text">You've probably noticed: the fog that never fully lifts, even after rest. The feeling of being "tired and wired" at the same time. Reading things multiple times without retention. A sense that your mind has "slowed down" in ways that feel permanent. The fear—maybe unspoken—that this is just who you are now.</p>
+
+      <div class="results__callout"><strong>Bottom line:</strong> What you're experiencing isn't permanent decline. It's advanced cellular energy depletion — and it's the most common undiagnosed pattern in high-performing professionals.</div>
+
+      <p class="results__text">You may have seen doctors. Had comprehensive bloodwork. Perhaps even brain scans. And they told you "everything looks normal." But you <strong>know</strong> it's not. You feel the difference every day.</p>
+      <p class="results__text">Here's what the research suggests: in most cases, what you're experiencing isn't disease. It's the cumulative effect of years of chronic stress, cognitive overload, and cellular oxidative damage—all converging on your mitochondria.</p>
+      <p class="results__text">Your brain's "power plants" are exhausted. They're not producing the energy your neurons need to fire efficiently. They're generating oxidative stress instead of clean ATP.</p>
+      <p class="results__text"><strong>This is Advanced Cognitive Debt.</strong> And it requires serious intervention.</p>
+      <p class="results__text">The good news? Mitochondrial function can be restored. Cellular energy production can improve. The fog can lift. But it won't happen by accident. It requires targeted support.</p>
+
+      <div class="results__callout"><strong>Bottom line:</strong> Your mitochondria are generating more oxidative damage than clean energy. This vicious cycle won't resolve on its own — but it can be interrupted with the right intervention.</div>
+    </div>
+
+    <!-- D) SCIENCE ACCORDION -->
+    <div class="results__accordion" id="adv-science">
+      <button class="accordion__btn" aria-expanded="false" aria-controls="adv-science-panel">
+        <span class="accordion__btn-text">+ View Cellular Mechanism & Clinical Evidence</span>
+        <em class="accordion__btn-icon">+</em>
+      </button>
+      <div class="accordion__panel" id="adv-science-panel" role="region">
+        <div class="accordion__panel-inner">
+          <div class="results__section" style="border-top:none;padding-top:0">
+            <span class="results__section-label">The Science</span>
+            <h2 class="results__section-title">Your Cells Are in Crisis Mode</h2>
+            <p class="results__text">What you're experiencing has a biological basis—and understanding it is the first step to fixing it.</p>
+            <div class="results__quote">
+              <p>"When mitochondria become inefficient, the brain doesn't have the energy to function properly. That's when people experience brain fog, mental fatigue, and declining cognitive performance—even though nothing is 'clinically wrong.'"</p>
+              <cite>— Dr. John Lieurance</cite>
+            </div>
+            <p class="results__text">This explains why your tests come back "normal" while you feel anything but. Standard bloodwork doesn't measure mitochondrial efficiency. It doesn't detect "electron leaks" in your cellular energy production. So doctors see nothing wrong—while you experience everything wrong.</p>
+            <p class="results__text">Your brain contains approximately 86 billion neurons. Each one depends on mitochondria to produce ATP, the molecular "currency" of cellular energy. Without adequate ATP, neurons can't fire properly, neurotransmitters can't be produced efficiently, and cognitive function suffers.</p>
+            <p class="results__text">Years of <strong>chronic stress</strong> (elevated cortisol damages mitochondrial membranes), <strong>sleep deprivation</strong> (prevents cellular repair and mitochondrial regeneration), <strong>oxidative overload</strong> (damaged mitochondria produce more free radicals, creating a vicious cycle), and <strong>sustained cognitive demand</strong> (your brain has been in "overdrive" without adequate recovery) collectively degrade mitochondrial function.</p>
+            <p class="results__text">But the research also shows something important: <strong>mitochondrial function is not fixed.</strong> It can be supported and restored with the right interventions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intervention -->
+    <div class="results__section">
+      <span class="results__section-label">The Intervention</span>
+      <h2 class="results__section-title">Direct Mitochondrial Support</h2>
+      <p class="results__text">Methylene Blue is one of the oldest compounds in modern medicine—first used in 1891, and still FDA-approved for specific medical applications today.</p>
+      <p class="results__text">What's generated intense scientific interest in recent decades is what MB does at <strong>low doses</strong> in the mitochondria: <strong>It functions as an alternative electron carrier in the mitochondrial electron transport chain.</strong></p>
+
+      <div class="results__callout"><strong>Bottom line:</strong> MB doesn't stimulate your brain — it restores the electron flow your mitochondria have lost. It's a cellular repair tool, not a stimulant.</div>
+
+      <p class="results__text">When your mitochondria are damaged or inefficient—which is exactly what happens during prolonged burnout—electrons get "stuck" or "leak" out of the ATP production process. Energy output drops. Oxidative damage increases.</p>
+      <p class="results__text">Methylene Blue can directly intervene: it <strong>donates electrons</strong> where they're needed, bypassing damaged components. It <strong>accepts electrons</strong> that would otherwise leak and cause free radical damage. It <strong>improves overall efficiency</strong> of ATP production. And it acts as one of the most <strong>potent antioxidants</strong> known—protecting neurons from the oxidative stress your mitochondria have been generating.</p>
+      <p class="results__text">Animal studies showed over 100% improvement in memory retention with low-dose MB, linked to increased mitochondrial enzyme activity in the brain. A 2016 controlled human study found 7% improvement in short-term memory and increased fMRI activity in attention/memory regions after a single dose.</p>
+      <p class="results__text">This is not a stimulant. It doesn't mask fatigue—it addresses its cellular source. And for someone in your situation, that distinction matters.</p>
+    </div>
+
+    <!-- F) COMPARISON TABLE + GRID CHECKS -->
+    <div class="results__section">
+      <span class="results__section-label">Why Supphoria</span>
+      <h2 class="results__section-title">The Purity Imperative: Non-Negotiable Quality</h2>
+      <p class="results__text">Given the severity of your cognitive debt profile, the last thing you need is a low-quality supplement adding to your body's toxic burden. Most MB available online is industrial-grade—manufactured for aquariums, laboratory staining, or manufacturing processes. It was never intended for human consumption.</p>
+      <p class="results__text"><strong>For someone in cellular crisis, purity isn't a preference. It's a requirement.</strong></p>
+
+      <table class="results__compare-table">
+        <thead>
+          <tr><th>Specification</th><th>Industrial Grade (Standard)</th><th>Supphoria USP-Grade</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Purity</td><td>~85–95% (variable)</td><td>≥99.9% USP pharmaceutical grade</td></tr>
+          <tr><td>Stabilizers</td><td>May contain formaldehyde</td><td>Formaldehyde-free, verified by third-party lab</td></tr>
+          <tr><td>Contaminant Risk</td><td>Heavy metals (lead, mercury) possible</td><td>Tested negative for lead, mercury, arsenic</td></tr>
+          <tr><td>Dosing Precision</td><td>Inconsistent concentration</td><td>10 mg/mL with graduated dropper</td></tr>
+
+      <button class="results__coa-link" onclick="openCOA()" aria-label="View Certificate of Analysis PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> View Certificate of Analysis (COA)</button>          <tr><td>Intended Use</td><td>Aquarium, laboratory, industrial</td><td>Human dietary supplement (GMP facility)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="results__checks">
+      <button class="results__coa-link" onclick="openCOA()" aria-label="View Certificate of Analysis PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> View Certificate of Analysis (COA)</button>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>USP Pharmaceutical Grade</strong> — 99.9%+ purity meeting pharmacopeia medical standards</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Third-Party Lab Certified</strong> — Every batch tested and verified</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Formaldehyde-Free</strong> — Confirmed by independent laboratory analysis</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Heavy Metal Tested</strong> — Verified negative for lead, mercury, arsenic</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>FDA-Registered Facility</strong> — Manufactured in a GMP-certified US facility</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Precision Dosing</strong> — 10mg/mL with graduated dropper for accurate titration</span></div>
+        <div class="results__check"><span class="results__check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Minimal Formulation</strong> — Only MB, purified water, and a food-grade preservative</span></div>
+      </div>
+    </div>
+
+    <div class="results__micro-faq">
+      <div class="micro-faq__card">
+        <div class="micro-faq__title">Will it turn my tongue blue?</div>
+        <p class="micro-faq__text">Sometimes—briefly. It's harmless and fades quickly. To avoid it, mix your dose into a drink.</p>
+      </div>
+    </div>
+
+    <!-- G) PROTOCOL CTA -->
+    <div class="results__cta-section" id="adv-cta">
+      <div class="results__cta-card">
+        <img src="PLACEHOLDER_BOTTLE_IMAGE.webp" width="120" height="149" alt="Supphoria bottle" class="results__cta-thumb" loading="lazy">
+        <div class="protocol__header">System Restore Protocol: Advanced Cognitive Debt</div>
+        <span class="results__section-label">Your Recommended Protocol</span>
+        <h3 class="results__cta-title">The Full System Restore (90 Days + Support)</h3>
+        <p class="results__cta-desc">Your cellular energy deficit didn't develop in weeks—it developed over years. Reversing that trajectory requires sustained, consistent support for your mitochondria to rebuild their capacity. Quick fixes won't work. Stimulants will only deepen the debt.</p>
+
+        <div class="protocol__phases">
+          <div class="protocol__phase">
+            <div class="protocol__phase-label">Phase 1 · Days 1–14</div>
+            <div class="protocol__phase-title">Loading & Titration</div>
+            <p class="protocol__phase-desc">Start low, increase gradually as tolerated. Follow the included precision titration guide.</p>
+          </div>
+          <div class="protocol__phase">
+            <div class="protocol__phase-label">Phase 2 · Days 15–90</div>
+            <div class="protocol__phase-title">Sustained Restoration</div>
+            <p class="protocol__phase-desc">Maintain consistent daily protocol. Cellular adaptation and mitochondrial rebuilding occur during this phase.</p>
+          </div>
+        </div>
+
+        <p class="results__text" style="font-size:14px;color:var(--sp-gray);text-align:center;margin-bottom:0"><em>This protocol is designed as a restore phase—not a lifetime dependency. The goal is to give your mitochondria the sustained support they need to rebuild capacity.</em></p>
+
+        <div class="results__cta-includes">
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span><strong>3 bottles</strong> of Supphoria Methylene Blue Drops (90-day supply)</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Precision titration guide — Start low and increase gradually</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Complete protocol documentation — Timing, dosing, and optimization</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Full Cognitive Optimization resource library</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Priority protocol support — Direct access for questions</span></div>
+          <div class="results__cta-include"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Lifestyle integration guide — Sleep, nutrition, and stress management</span></div>
+        </div>
+
+        <div class="results__med-caution">Medication caution: Do not use with SSRIs/SNRIs/MAOIs or other serotonergic agents. Consult your clinician.</div>
+
+        <a href="/products/supphoria-methylene-blue-drops?variant=buy3" class="results__cta-btn">Activate Full System Restore <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="results__footer-wrap"><div class="results__footer">This assessment evaluates patterns of cognitive energy and recovery under sustained professional load. It is informational only and does not diagnose medical conditions.<br><br>These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.<br><br>Medication caution: Do not use Methylene Blue with SSRIs, SNRIs, MAOIs, or other serotonergic agents. Consult your clinician before use if you take any medications or have underlying health conditions.</div></div>
+</div>
+
+
+<!-- F) COA MODAL -->
+<div class="coa-modal" id="coa-modal" role="dialog" aria-modal="true" aria-label="Certificate of Analysis">
+  <div class="coa-modal__inner">
+    <div class="coa-modal__header">
+      <span class="coa-modal__title">Certificate of Analysis</span>
+      <button class="coa-modal__close" id="coa-close" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="coa-modal__body">
+      <iframe src="PLACEHOLDER_COA_PDF.pdf" title="Supphoria Certificate of Analysis"></iframe>
+      <p>If the PDF does not load, <a href="PLACEHOLDER_COA_PDF.pdf" target="_blank" rel="noopener">download it here</a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+(function() {
+  'use strict';
+
+  // ===== STATE =====
+  const state = {
+    currentQuestion: 1,
+    totalQuestions: 7,
+    answers: {},
+    score: 0
+  };
+
+  // ===== SCREEN MANAGEMENT =====
+  function showScreen(id) {
+    document.querySelectorAll('.screen, .results').forEach(s => {
+      s.classList.remove('active', 'visible');
+    });
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.classList.add('active');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        target.classList.add('visible');
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // ===== LANDING → QUIZ =====
+  window.startQuiz = function() {
+    showScreen('screen-quiz');
+    updateProgress();
+  };
+
+  // ===== OPTION SELECTION =====
+  window.selectOption = function(el) {
+    const questionEl = el.closest('.question');
+    const qNum = parseInt(questionEl.dataset.question);
+    questionEl.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    state.answers[qNum] = parseFloat(el.dataset.value);
+    document.getElementById('btn-next').classList.add('enabled');
+  };
+
+  // ===== NAVIGATION =====
+  window.goNext = function() {
+    const nextBtn = document.getElementById('btn-next');
+    if (!nextBtn.classList.contains('enabled')) return;
+    if (state.currentQuestion < state.totalQuestions) {
+      state.currentQuestion++;
+      showQuestion(state.currentQuestion);
+      updateProgress();
+    } else {
+      calculateScore();
+      showScreen('screen-analysis');
+      runAnalysis();
+    }
+  };
+
+  window.goBack = function() {
+    if (state.currentQuestion > 1) {
+      state.currentQuestion--;
+      showQuestion(state.currentQuestion);
+      updateProgress();
+    }
+  };
+
+  function showQuestion(num) {
+    document.querySelectorAll('.question').forEach(q => {
+      q.classList.remove('active');
+      q.style.display = 'none';
+    });
+    const target = document.querySelector(`.question[data-question="${num}"]`);
+    if (target) {
+      target.style.display = '';
+      void target.offsetWidth;
+      target.classList.add('active');
+    }
+    const backBtn = document.getElementById('btn-back');
+    backBtn.style.visibility = num > 1 ? 'visible' : 'hidden';
+    const nextBtn = document.getElementById('btn-next');
+    nextBtn.innerHTML = num === state.totalQuestions
+      ? 'See Results <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
+      : 'Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+    if (state.answers[num] !== undefined) {
+      nextBtn.classList.add('enabled');
+    } else {
+      nextBtn.classList.remove('enabled');
+    }
+  }
+
+  function updateProgress() {
+    const num = state.currentQuestion;
+    const pct = Math.round(((num - 1) / state.totalQuestions) * 100);
+    document.getElementById('progress-counter').textContent =
+      `[ ${String(num).padStart(2, '0')} / ${String(state.totalQuestions).padStart(2, '0')} ]`;
+    document.getElementById('progress-pct').textContent = pct + '%';
+    const fill = document.getElementById('progress-fill');
+    fill.style.width = pct + '%';
+    if (pct >= 100) { fill.classList.add('complete'); } else { fill.classList.remove('complete'); }
+  }
+
+  // ===== SCORING =====
+  function calculateScore() {
+    let total = 0;
+    for (const key in state.answers) { total += state.answers[key]; }
+    state.score = total;
+  }
+
+  function getResultsId() {
+    const s = state.score;
+    if (s <= 14) return 'results-low';
+    if (s <= 21) return 'results-moderate';
+    if (s <= 26) return 'results-high';
+    return 'results-advanced';
+  }
+
+  // ===== ANALYSIS ANIMATION =====
+  function runAnalysis() {
+    const items = [
+      document.getElementById('analysis-0'),
+      document.getElementById('analysis-1'),
+      document.getElementById('analysis-2'),
+      document.getElementById('analysis-3')
+    ];
+    const delays = [400, 1400, 2600, 3800];
+    const completions = [1200, 2400, 3600, 4600];
+
+    items.forEach((item, i) => {
+      setTimeout(() => {
+        item.classList.add('processing');
+        item.querySelector('.analysis__item-status').textContent = '[ ANALYZING ]';
+      }, delays[i]);
+      setTimeout(() => {
+        item.classList.remove('processing');
+        item.classList.add('complete');
+        const statusEl = item.querySelector('.analysis__item-status');
+        statusEl.textContent = i === 3 ? '[ CALCULATED ]' : '[ COMPLETE ✓ ]';
+      }, completions[i]);
+    });
+
+    setTimeout(() => {
+      document.getElementById('analysis-spinner').classList.add('done');
+      setTimeout(() => {
+        const resultsId = getResultsId();
+        document.getElementById('screen-analysis').classList.remove('active', 'visible');
+        const resultsEl = document.getElementById(resultsId);
+        resultsEl.classList.add('active');
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            resultsEl.classList.add('visible');
+          });
+        });
+      }, 600);
+    }, 5200);
+  }
+
+
+  // ===== F) COA MODAL =====
+  window.openCOA = function() {
+    var modal = document.getElementById('coa-modal');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('coa-close').focus();
+  };
+
+  function closeCOA() {
+    var modal = document.getElementById('coa-modal');
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('coa-close').addEventListener('click', closeCOA);
+  document.getElementById('coa-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeCOA();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.getElementById('coa-modal').classList.contains('open')) {
+      closeCOA();
+    }
+  });
+
+  // ===== J) ACCORDION TOGGLE =====
+  document.querySelectorAll('.accordion__btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      const panelId = this.getAttribute('aria-controls');
+      const panel = document.getElementById(panelId);
+      const textEl = this.querySelector('.accordion__btn-text');
+      const iconEl = this.querySelector('.accordion__btn-icon');
+
+      if (expanded) {
+        this.setAttribute('aria-expanded', 'false');
+        panel.classList.remove('open');
+        textEl.textContent = '+ View Cellular Mechanism & Clinical Evidence';
+        iconEl.textContent = '+';
+      } else {
+        this.setAttribute('aria-expanded', 'true');
+        panel.classList.add('open');
+        textEl.textContent = '– Hide Cellular Mechanism & Clinical Evidence';
+        iconEl.textContent = '\u2212';
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
